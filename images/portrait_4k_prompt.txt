@@ -1,0 +1,54 @@
+# 4K 虚构人物半身插画生成提示与配置
+
+文件说明：
+本文件包含用于在 Stable Diffusion / Automatic1111 / SDXL、Midjourney 等生成器上制作 3840×2160 (4K UHD) 高清虚构人物半身插画（插画风、柔和光照、非真实名人）的可用 prompt、负面提示与推荐参数。生成后请导出为 PNG。
+
+---
+
+1) Chinese prompt（适用于 SD/Automatic1111 / SDXL）
+
+Prompt（中文，可直接粘贴）：
+"半身虚构人物插画，青年女性，栗色齐肩卷发，温和微笑，柔和暖光从左侧打光，皮肤偏暖色调，简约现代上衣，浅色模糊渐变背景带柔和光斑，插画风格，精细面部细节，柔和笔触与色彩和谐，画面干净，构图居中，电影级照明，精致眼睛与发丝细节，高清壁纸风格"
+
+Negative prompt（负面提示，去除不想要的元素）：
+"低分辨率, 模糊, 变形, 多余四肢, 额外手指, 水印, 文字, 实名人物, 重复人脸, 丑陋, 过度细节噪点, 过暗, 过曝"
+
+推荐设置（Automatic1111 / SD GUI）：
+- 宽高：3840 x 2160
+- 模型：SDXL 推荐；或者 Stable Diffusion v1.5
+- Sampler：DPM++ SDE Karras 或 Euler a
+- Steps：28–40（SDXL 可用 20–30）
+- CFG Scale：6.5–8.0
+- Seed：随机（-1）或指定固定值以便复现
+- Batch size：1
+- Face restoration：建议启用 GFPGAN 或 CodeFormer（如可用）
+- 放大/修复：使用 Real-ESRGAN / ESRGAN 做无损放大与锐化
+
+放大流程建议：
+- 若显存不足，先生成 1920×1080 或 2048×1152，再用 Real-ESRGAN x2 或 x4 放大到 3840×2160。
+- 也可使用 Automatic1111 的 Highres. fix 或先 img2img(0.6 denoising) 生成后放大。
+
+---
+
+2) Midjourney prompt（英文，适用于 Midjourney）
+
+"Portrait of a fictional young woman, shoulder-length chestnut wavy hair, gentle smile, soft warm rim lighting from left, warm skin tone, minimalist modern top, soft pastel blurred gradient background with subtle bokeh, illustration style, finely detailed face, soft painterly strokes, centered composition, cinematic lighting, high detail --ar 16:9 --v 5 --q 2 --stylize 1000"
+
+---
+
+3) 使用说明（快速步骤）
+- 在 txt2img 面板中粘贴上方中文 prompt 与负面提示。
+- 设置 Width=3840 Height=2160，Sampler、Steps、CFG 按建议调整。
+- 生成后启用 Face restoration，如果需要更高细节，使用 Real-ESRGAN 放大并另存 PNG。
+- 若发现面部或手部畸变，可尝试重新生成或调小 CFG、换 sampler，或使用不同 seed。
+
+4) 变体与额外选项
+- 若需不同风格/性别/发色/服饰，我可以在此基础上生成若干 prompt 变体并提交为额外文件：images/portrait_4k_variants.txt
+- 若你希望我将生成的最终 PNG 上传到仓库，请提前提供要提交的分支名或允许我提交到默认分支（本次仅上传提示文件，未包含二进制图像）。
+
+注意：本提示用于生成“虚构人物”，请勿用于生成现实知名人物肖像，遵守相关平台与法律的使用规则。
+
+---
+
+文件生成时间：2026-06-03
+作者：自动生成（由 GitHub Copilot 协助）
